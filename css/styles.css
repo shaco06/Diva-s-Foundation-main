@@ -1,536 +1,959 @@
+/*globales**************************************************************/
 :root{
-    --blanco: #fbfbfc;
-    --negro: #0C0A09;
-    --blue: #2a51d3;
-    --naranja: #e7881c;
-    --gris:#eeebe8;
-    --gris_claro:#f7f3f0;
+    /*paleta de colores****************************/
+    --background:oklch(97.7% .018 85);
+    --base: #f5f5f5;
+    --borde: #afabab;
+    --blue: #77CBDA;
+    --rojo: #ca300a;
+    --rosa: #da9989;
+    --negro: #2e2525;
+    --gris: #666262;
+    --beige: rgb(230, 211, 173);
+    --beige2: #F7E6CA;
+    --naranja: #eb993c;
+    --naranja2: #FFC067;
+    /*fuentes***************************************/
+    --fuente-principal: 'Arial', Helvetica, sans-serif;
+    --ballo: 'Baloo 2', cursive;
+    --nunito: 'Nunito', sans-serif;
+}
+body {
+  margin: 0;
+  font-family: var(--ballo), Arial, sans-serif;
+  background-color: var(--background);
 }
 html {
-  box-sizing: border-box;
-  font-size: 62.5%;
-  scroll-snap-type: y mandatory;
+        scroll-behavior: smooth;
 }
-*, *:before, *:after {
-  box-sizing: inherit;
+header{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
-
-/*globales*****************************************/
-body{
-    font-size: 1.6rem;
-    line-height: 1.5;
-    background-color: var(--blanco);
-    max-width: 100%;
-}
-h1{
-    font-size: 5rem;
-}
-h3{
-    font-size: 2rem;
-}
-.sombra{
-    box-shadow: -2px 9px 11px -2px rgba(176,95,18,1);
-    -webkit-box-shadow: -2px 9px 11px -2px rgba(176,95,18,1);
-    -moz-box-shadow: -2px 9px 11px -2px rgba(176,95,18,1);
-}
-/*header design***********************************************************************************************/
-.header__logo img {
-    width: 12rem;
-    height: auto;  
-    display: block; 
-    border-radius: 2rem;
-    padding: .5rem;
-}
-.header__container{
-    width: 100%;
-    background-color: var(--blue);
-    display: flex;
-    justify-content: space-between; 
-    align-items: center;
-    padding: 0 2rem; 
-    border-radius: 2rem;
-}
-.header__nav{
-    margin-top: 1rem;
-}
-@media (max-width: 430px) {
-    .header__nav{
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .header__button{
-        font-size: .1rem;
-        margin-bottom: 1rem;
-        margin-top: 1rem;
-        margin-left: 0;
-        padding: .0rem;
-        grid-column: 2/3;
-        grid-row: 1/3;
-        font-weight: 100;
-        max-width: 7rem;
-        word-break: break-word;
-        line-height: 1.2;
-    }
-    .header__link{
-        padding-bottom: .5rem;
-        margin-left: .1;
-    }
-    .header__logo{
-        width: 32%;
-    }
-}
-.header__link{
-    font-size: 2rem;
-    color: var(--blanco);
-    text-decoration: none;
-    margin: 0 2rem;
-}
-.header__button{
-   background-color: var(--naranja);
-   color: var(--blanco);
-   border: none;
-   padding: 1.8rem;
-   margin-bottom: 1rem;
-   text-transform: uppercase;
-   font-size: 1.5rem;
-   font-weight: 600;
-   border-radius: 1rem;
-   cursor: pointer;
-    display: inline-block;
-    text-decoration: none;
-}
-
-/*titulo design**********************************************************************************************************************/
-.titulo__bg{
-    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("../img/1.jpeg");
-    overflow: hidden;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    height: 45rem;
-    margin-top: 2rem;
-    border-radius: 2rem 2rem 0 0;
-}
-.titulo__contenido{
-  overflow: hidden;
-  background-size: cover;
-  background-position: center;
-}
-.titulo__text{
-    color: var(--blanco);
-    padding: 1rem;
-}
-.titulo__button{
-    background-color: var(--naranja);
-    color: var(--blanco);
-    margin-left: 2rem;
-    margin-top: 7rem;
-    text-transform: uppercase;
-    font-size: 1.8rem;
-    font-weight: 600;
-    padding: 1rem;
-    border-radius: 1rem;
-    border: none;
-    cursor: pointer;
-    display: inline-block;
-    text-decoration: none;
-}
-
-/*subtitulo design*************************************************************************************************************************************/
-.subtitulo{
-    background-color: var(--gris);
-    border-radius: 0 0 2rem 2rem;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    padding-right: 2rem;
-}
-@media (min-width: 430px) {
-    .subtitulo{
-       text-align: right;
-    }
-}
-.subtitulo__text{
-    margin-right: 2rem;
-    margin-left: 2rem;
-}
-/*formulario design**************************************************************************************************************************************/
-
-.formulario__container fieldset{
-    border: none;
-    font-size: 3rem;
-    margin-top: 3rem;
-    color: var(--blue);
-    font-weight: 700
-}
-.formulario__donacion{
-    background-color: var(--blanco);
-    padding: 2rem;
-    display: flex;
-    flex-direction: row;
-    height: auto;
-    appearance: none;
-}
-.formulario__tipo{
-    background-color: var(--gris);
-    font-size: 2rem;
-    border-radius: 2rem 2rem 0 0;
-    padding: 2rem;
-    display: flex;
-    justify-content: space-evenly;
-}
-.formulario__dot{
-    appearance: none;
-    position: absolute;
-    opacity: 0;
-    cursor: pointer;
-}
-.punto {
-    display: inline-block;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background-color: transparent;
-    border: .2rem solid var(--blanco);
-    margin-right: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-.opcion input[type="radio"]:checked + .punto {
-    background-color: var(--naranja);
-}
-.formulario__option--1,
-.formulario__option--2,
-.formulario__option--3,
-.formulario__option{
-    flex-direction: row;
-    background-color: var(--naranja);
-    color: var(--blanco);
-    font-weight: 700;
-    font-size: 2rem;
-    border: none;
-    border-radius: 1rem;
-    padding: 1rem;
-    margin-bottom: 2rem;
-    margin-left: 3rem;
-    cursor: pointer;
-}
-.formulario__option--1:hover,
-.formulario__option--2:hover,
-.formulario__option--3:hover,
-.formulario__option:hover,
-.formulario__option.is-selected{
-    background-color: var(--blue);
-    transform: translateY(-.2rem);
-}
-.formulario__option:disabled{
-    cursor: not-allowed;
-    opacity: .5;
-}
-.formulario__option:disabled:hover{
-    background-color: var(--naranja);
-    transform: none;
-}
-.formulario__mensaje{
-    color: var(--blue);
-    font-size: 2rem;
-    font-weight: 700;
-    margin: 0;
-    text-align: right;
-    flex: 1;
-}
-@media (max-width: 430px) {
-    .formulario__tipo{
-        display: flex;
-        flex-direction: column;
-    }
-    .formulario__donacion{
-        display: grid;
-        grid-template-columns: repeat(3, 10rem);    
-    }
-    .formulario__option--1,
-    .formulario__option--2,
-    .formulario__option--3,
-    .formulario__option{
-     margin: 1rem;
-}
-   .formulario__option{
-       font-size: 1.5rem;
-       padding: 1.4rem 4.5rem;
-   }
-}
-.formulario__button{
+.header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
-    padding: 2rem;
-    background-color: var(--gris);
-    border-radius: 0 0 2rem 2rem;
+    gap: 1rem;
+    border-bottom: 1px solid var(--borde);
+    padding: 5px 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--blue);
 }
-.formulario__button input{
-    flex-shrink: 0;
-    background-color: var(--naranja);
-    border: none;
-    padding: .5rem 2rem .5rem 2rem;
-    font-weight: 700;
-    font-size: 2rem;
-    color: var(--blanco);
-    border-radius: 1rem;
-    cursor: pointer;
-}
-.formulario__button input:not(:disabled):hover{
-    background-color: var(--blue);
-    transform: translateY(-.2rem);
-}
-.formulario__button input:disabled{
-    cursor: not-allowed;
-    opacity: .5;
-}
-.sinpe-modal[hidden]{
-    display: none;
-}
-.sinpe-modal{
-    position: fixed;
-    inset: 0;
-    z-index: 10;
+.header_logo {
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    background-color: rgba(12, 10, 9, .65);
+    text-decoration: none;
+    margin-left: 0;
+    flex: 1 1 220px;
 }
-.sinpe-modal__contenido{
-    position: relative;
-    width: min(100%, 48rem);
-    padding: 3rem;
-    background-color: var(--blanco);
-    border-radius: 1rem;
-    color: var(--negro);
+.header_logo-img{
+    width: 4rem;
+    height: 4rem;
 }
-.sinpe-modal__contenido h2{
-    margin-top: 0;
-    color: var(--blue);
-    font-size: 2.5rem;
+.header_logo-text{
+    font-size: 1.2rem;
+    padding-left: 1rem;
+    color: var(--base);
+    font-family: var(--ballo);
+    font-weight: 600;
 }
-.sinpe-modal__cerrar{
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    border: none;
-    background: transparent;
-    color: var(--negro);
-    font-size: 3rem;
-    line-height: 1;
+.header_menu{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 0.5rem;
+    flex: 1 1 320px;
+    flex-wrap: wrap;
+}
+.header_menu a{
+    font-family: var(--nunito);
+    font-size: 1.1rem;
+    text-decoration: none;
+    margin-left: 0;
+    color: var(--base);
     cursor: pointer;
 }
-.sinpe-modal__dato{
-    margin: 1rem 0 .5rem;
-    color: var(--blue);
-    font-size: 2.8rem;
-    font-weight: 700;
-    text-align: center;
+.header_menu a:hover{
+    color: var(--naranja2);
 }
-.sinpe-modal__metodos{
-    display: flex;
-    gap: 1.5rem;
-    margin: 1.5rem 0;
-    padding: 1rem;
-    border: .1rem solid var(--gris);
-    border-radius: .5rem;
-}
-.sinpe-modal__metodos legend{
-    padding: 0 .5rem;
-    color: var(--blue);
-    font-weight: 700;
-}
-.sinpe-modal__metodos label{
+.header_boton{
     display: inline-flex;
     align-items: center;
-    gap: .5rem;
-    margin: 0;
+    justify-content: center;
+    font-family: var(--ballo);
     font-weight: 700;
-    cursor: pointer;
-}
-.sinpe-modal__metodos input{
-    width: auto;
-    margin: 0;
-    accent-color: var(--naranja);
-}
-.sinpe-modal__titular{
-    font-weight: 700;
-    text-align: center;
-}
-.sinpe-modal__contenido label{
-    display: block;
-    margin-top: 2rem;
-    font-weight: 700;
-}
-.sinpe-modal__contenido input{
-    width: 100%;
-    margin: .5rem 0 1.5rem;
-    padding: 1rem;
-    border: .1rem solid var(--gris);
-    border-radius: .5rem;
-    font-size: 1.6rem;
-}
-.sinpe-modal__confirmar{
-    width: 100%;
-    padding: 1rem;
+    height: 2.5rem;
+    margin-top: 0;
+    margin-right: 0;
+    color: var(--base);
+    background-color: var(--naranja2);
+    padding: 0.08rem 1.5rem;
     border: none;
-    border-radius: 1rem;
-    background-color: var(--naranja);
-    color: var(--blanco);
-    font-size: 1.7rem;
-    font-weight: 700;
+    border-radius: 1.2rem;
+    text-decoration: none;
     cursor: pointer;
+    box-shadow: -1px 10px 17px -5px rgba(242,2,2,0.38);
+    -webkit-box-shadow: -1px 10px 17px -5px rgba(242,2,2,0.38);
+    -moz-box-shadow: -1px 10px 17px -5px rgba(242,2,2,0.38);
 }
-.sinpe-modal__confirmar:hover{
-    background-color: var(--blue);
-}
-.sinpe-modal__mensaje{
-    color: var(--blue);
-    font-weight: 700;
+.header_boton:hover{
+        transform: scale(1.1);
+        transition: all .1s ease-in-out;
 }
 
-/*historias design**********************************************************************************************************/
-.historias{
-    background-color: var(--gris);
-    border-radius: 1rem;
-    padding: 1rem;
+/*main**************************************************************/
+.inicio_container{
+    display: grid;
+    grid-template-columns: 1.1fr 1.5fr;
+    align-items: center;
+    padding: 2rem 5vw;
+    margin-left: 10rem;
+    margin-right: 10rem;
+}
+.inicio{
+    margin-left: 4rem;
+    grid-column: 1 / 2;
+    grid-row: 1;
+}
+.inicio_img_container{
+    grid-column: 2 / 3;
+    grid-row: 1;
+    display: flex;
+    justify-content: center;
+}
+.inicio_img{
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    display: block;
+    border-radius: 2rem;
+    animation: flotar 3s ease-in-out infinite;
+}
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+.inicio_text span{
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: 400;
+    background-color: var(--beige);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    border-radius: 2rem;
+}
+.inicio_titulo{
+    color: var(--negro);
+    margin-top: -0.5rem;
+    font-size: 4rem;
+}
+.destacado{
+    color: var(--naranja);
+}
+.inicio_parrafo{
+    font-family: var(--nunito);
+    color: var(--gris);
+    font-size: 1.2rem;
+    margin-top: -2rem;
     margin-right: 3rem;
 }
-.historias__title{
-    color: var(--blue);
-    font-size: 3rem;
-    font-weight: 700;
-    text-align: center;
+.inicio_botones{
+    margin-top: 3rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
 }
-.historias__img{
-    width: 25rem;
-    border-radius: 1rem 1rem 0 0;
-    display: block;
-    margin: 0 auto;
-
-}
-.historias__bg{
-   background-color: var(--blanco);
-   margin: 0 auto;
-   border-radius: 0 0 1rem 1rem;
-   padding-bottom: 1rem;
-}
-.historias__text{
-    margin-top: 0;
-    margin-bottom: .5rem;
-    text-align: center;
-    font-size: 2.7rem;
-    color: var(--blue);
-}
-.historias__button{
-    display: block;
-    margin: 1rem auto;
-    color: var(--blanco);
-    background-color: var(--naranja);
-    border-radius: 1rem;
+.inicio_donar{
+    display: inline-block;
+    color: var(--base);
+    font-family: var(--ballo);
+    font-weight: 500;
+    font-size: 22px;
+    padding: 1.2rem;
+    background-color: var(--naranja2);
     border: none;
-    font-size: 2rem;
-    padding: .5rem 2rem .5rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    cursor: pointer;
 }
-@media (max-width: 430px) {
-    .historias__bg{
-        padding-bottom: 1rem;
-        width: 25rem;
-    }
+.inicio_donar:hover{
+    transform: scale(1.1);
+    transition: all .1s ease-in-out;
 }
-/*formulario__grid design***************************************************/
-.formulario__grid{
-    display: grid;
-    grid-template-columns: 70rem 30rem;
-    justify-content: space-between;
-    gap: 3rem;
-    margin-top: 2rem;
-    margin-right: 2rem;
+.inicio_fiestas{
+    color: var(--negro);
+    font-family: var(--ballo);
+    font-weight: 500;
+    font-size: 22px;
+    padding: 1.2rem;
+    background-color: var(--base);
+    border: 0.5px solid rgba(46, 37, 37, 0.9);
+    border-radius: 2rem;
+    text-decoration: none;
+    cursor: pointer;
 }
-@media (max-width: 430px) {
-    .formulario__grid{
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-    .historias{
-        margin-left: 6rem;
-    }
+.inicio_fiestas:hover{
+    border-color: var(--gris);
 }
 
-/*sectio__grid design*********************************************************************************************************************/
- .section__grid{
-    background-color: var(--gris_claro);
+/*contador para navidad**************************************************************/
+.inicio_tiempo {
+    margin-top: 2.5rem;
+}
+
+.inicio_tiempo_texto {
+    margin: 0 0 1rem;
+    font-family: var(--ballo);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gris);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.inicio_tiempo_reloj {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.inicio_tiempo_caja {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 1rem;
+    border: 0.5px solid rgba(46, 37, 37, 0.9);
+    background:var(--base);
     display: flex;
     flex-direction: column;
-    margin-top: 3rem;
-    gap: 3rem;
- }
-@media (min-width: 430px) {
-    .section__grid{
-    background-color: var(--gris_claro);
-    margin-top: -8rem;
-    padding-bottom: 2rem;
-    display: grid;
-    grid-template-columns: 70rem 30rem;
-    justify-content: space-between;
-    gap: 3rem;
-}
-}
-/*impacto design*********************************************************************************************************************/
-.impacto__title{
-    margin: 0%;
-    margin-left: 1rem;
-    font-size: 3rem;
-    font-weight: 700;
-}
-.impacto__section{
-    display: flex;
-    flex-direction: row;
-    gap: 2rem;
-    background-color: var(--blue);
-    color: var(--blanco);
-}
-.impacto__option{
-    color: var(--blanco);
-    margin-left: 1rem;
-}
-/*comparte design*********************************************************************************************************************/
-.comparte{
-    margin-left: 2rem;
-    margin-top: 8rem;
-}
-.comparte__title{
-    font-size: 2rem;
-}
-.comparte__link img{
- width: 10%;
- margin-right: 1rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--negro);
+    box-sizing: border-box;
+    border-color: var(--gris);
 }
 
-/*footer design*********************************************************************************************************************/
-footer{
-    background-color: var(--gris);
-    margin-top: 3rem;
+.inicio_tiempo_numero {
+    display: block;
+    font-family: var(--ballo);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
 }
-.iconos{
-    display:flex;
-    flex-direction: row;
-    gap: 2rem;
+
+.inicio_tiempo_label {
+    display: block;
+    font-family: var(--ballo);
+    color: var(--gris);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-top: 0.2rem;
 }
-.iconos__master{
+
+/*meta**************************************************************/
+#meta_container{
+    display: grid;
+    grid-template-columns: 1.1fr 1.5fr;
+    align-items: center;
+    border-radius: 2rem;
+    margin-left: 18rem;
+    margin-right: 19rem;
+    background-color: var(--base);
+    border-color: var(--negro);
+    border: 1px solid rgba(102, 98, 98, 0.35);
+}
+/*hace un margen de 6 rems en cada seccion para que el ehader no lo tape*/
+#donacion,
+#fiestas_pasadas,
+#meta_container{
+    scroll-margin-top: 6rem;
+}
+.meta_titulo,
+.meta_parrafo{
+    grid-column: 1;
+    text-align: left;
     margin-left: 2rem;
 }
-.iconos__master,
-.iconos__visa{
+.meta_titulo{
+    color: var(--negro);
+    font-weight: 800;
+    font-size: 3rem;
+}
+.meta_parrafo{
+    font-family: var(--nunito);
+    color: var(--gris);
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+/*donacion**************************************************************/
+.donacion{
+    background-color: var(--blue);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 3rem 10rem 1rem 10rem;
     margin-top: 2rem;
 }
-.footer__{
-    display: flex;
-    flex-direction: row;
+.donacion_texto{
+    padding-left: 9rem;
+}
+.donacion_titulo{
+    font-family: var(--ballo);
+    color: var(--base);
+    font-size: 3rem;
+    padding: 0%;
+    margin:0%
+}
+/*cambia el color de una palabra destacada del titulo de donar*/
+.donacion_destacado{
+    color: var(--naranja);
+}
+.donacion_parrafo{
+    font-family: var(--ballo);
+    color: var(--base);  
+    font-size: 1.2rem;
+    font-weight: 300;
+    padding: 0%;
+    margin-top: 20px;
+}
+/*donacion_cantidades**************************************************************/
+.donacion_cantidad{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-right: 9rem;
+}
+.donacion_boton{
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+}
+.donacion_boton-donar{
+    grid-column-start: 1;
+    grid-column-end: 3;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    background-color: var(--naranja2);
+}
+.donacion_input{
+    padding: 1rem 2rem;
+    border-radius: 20px;
+    grid-column-start: 1;
+    grid-column-end: 3;
+}
+.donacion_boton{
+    font-family: var(--ballo);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--negro);
+}
+.donacion_boton:hover{
+    background-color: var(--naranja2);
+    color: var(--base);
+}
+.donacion_boton.is-selected,
+.donacion_boton.is-selected:hover {
+    background-color: var(--naranja2);
+    color: var(--base);
+    border: 2px solid var(--negro);
+}
+.donacion_boton-donar{
+    font-family: var(--ballo);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--base);
+}
+.donacion_boton-donar:not(:disabled):hover{
+    transform: scale(105%);
+    transition: all .1s ease-in-out;
+}
+.donacion_boton-donar:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.donacion_parra{
+    font-size: 1.2rem;
+}
+.donacion_modal {
+    width: min(90vw, 32rem);
+    padding: 2rem;
+    border: 0;
+    border-radius: 1.25rem;
+    color: var(--negro);
+    font-family: var(--ballo);
+    text-align: center;
+    box-shadow: 0 1rem 3rem rgba(46, 37, 37, 0.25);
+}
+.donacion_modal::backdrop {
+    background: rgba(46, 37, 37, 0.6);
+}
+.donacion_modal h2 {
+    margin-top: 0.5rem;
+    color: var(--rojo);
+}
+.donacion_modal-numero {
+    font-size: 1.5rem;
+    color: var(--rojo);
+}
+.donacion_modal-cerrar {
+    display: block;
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: var(--gris);
+    font-size: 1.75rem;
+    cursor: pointer;
+}
+.donacion_modal-whatsapp {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2rem;
+    background: #25d366;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+.donacion_modal-whatsapp:hover {
+    background: #1eaa52;
+}
+/*cosas**************************************************************/
+.cosas{
+   display: grid;
+   grid-template-rows: 0.1fr 1fr;
+   margin-top: 2rem;
+}
+.cosas_encabezado{
+    margin-left: 20rem;
+}
+.cosas_titulo{
+    font-size: 3rem;
+}
+.cosas_subtitulo{
+    font-family: var(--nunito);
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--gris);
+    margin-bottom: 2rem;
+}
+.cosas_contenido{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
+    margin-left: 20rem;
+    margin-right: 20rem;
+    margin-bottom: 3rem;
+}
+.cosas_caja{
+    background-color: var(--base);
+    border-radius: 20px;
+    border-color: var(--gris);
+    border: 1px solid rgba(102, 98, 98, 0.35);
+    border-width: 0.5px;
+    border-style: solid;
+    padding: 20px;
+}
+.cosas_caja svg{
+    background-color: var(--rosa);
+    border-radius: 50%;
+    padding: 10px;
+}
+.cosas_item_descripcion{
+    font-family: var(--nunito);
+    font-weight: 300;
+}
+/*fiestas pasadas**************************************************************/
+.fiestas_img{
+    width: 26rem;
+    height: 16rem;
+    border-radius: 2rem;
+}
+.fiestas_img:hover{
+    transform: scale(103%);
+    transition: all .1s ease-in-out;
+}
+.fiestas{
+    background-color: var(--beige2);
+    padding-bottom: 1rem;
+}
+.fiestas_encabezado{
+    margin-left: 20rem;
+    margin-right: 20rem;
+    margin-top: 2rem;
+    padding-top: 0.5rem;
+}
+.fiestas_titulo{
+    font-size: 3rem;
+}
+.fiestas_parrafo{
+    font-family: var(--nunito);
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+.fiestas_contenido{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-left: 20rem;
+    margin-right: 20rem;
+    padding-bottom: 2rem;
+}
+.fiestas_testimonio{
+    margin-left: 20rem;
+    margin-right: 20rem;
+    margin-bottom: 2rem;
+    background-color: var(--base);
+    border-radius: 2rem;
+    padding: 1rem;
+}
+/*enganche**************************************************************/
+.enganche{
+    display:grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    background: #77CBDA;
+    background: radial-gradient(circle, rgba(119, 203, 218, 1) 56%, rgba(255, 255, 255, 1) 100%);
+    padding: 5rem;
+}
+.enganche_titulo{
+    font-family: var(--ballo);
+    font-size: 3rem;
+    color: var(--base);
+    padding: 0%;
+    margin:0%
+}
+.enganche_parrafo{
+    font-family: var(--nunito);
+    font-size: 1.2rem;
+    font-weight: 200;
+    color: var(--base);
+}
+.enganche_boton{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--ballo);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--naranja2);
+    background-color: var(--base);
+    padding: 1rem;
+    border-radius: 2rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+.enganche_boton:hover{
+    transform: scale(105%);
+    transition: all .1s ease-in-out;
+}
+.enganche_boton svg{
+    height: 1.8rem;
+    width: 1.8rem;
+}
+/*footer**************************************************************/
+.footer_container{
+    display: flex;
+    justify-content: space-between;
+    margin-left: 20rem;
+    margin-right: 20rem;
+}
+.footer_izquierda{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+.footer_img{
+    height: 5rem;
+    width: 5rem;
+}
+.footer_text{
+    color: var(--gris);
+    display: flex;
+    text-align: center;
+}
+/*codigo responsive**************************************************************/
+@media (max-width: 768px) {
+    .header {
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+    }
+    .header_logo {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    .header_logo-img {
+        width: 3rem;
+        height: 3rem;
+    }
+    .header_logo-text {
+        padding-left: 0.5rem;
+        font-size: 1rem;
+    }
+    .header_boton {
+        height: 2.25rem;
+        padding: 0.08rem 1rem;
+    }
+    .header_menu {
+        flex: 1 0 100%;
+        order: 3;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+    .header_menu a {
+        font-size: 0.95rem;
+    }
+
+    .inicio_container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin: 0;
+        padding: 1.5rem 1rem;
+    }
+    .inicio {
+        grid-column: 1;
+        grid-row: 1;
+        margin-left: 0;
+    }
+    .inicio_titulo {
+        margin: 0.5rem 0 1.5rem;
+        font-size: clamp(2.5rem, 10vw, 3.2rem);
+        line-height: 1.05;
+    }
+    .inicio_parrafo {
+        margin: 0;
+        font-size: 1.05rem;
+    }
+    .inicio_botones {
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+    .inicio_donar,
+    .inicio_fiestas {
+        padding: 0.8rem 1rem;
+        text-align: center;
+    }
+    .inicio_img_container {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    .inicio_img {
+        max-width: 100%;
+    }
+    .inicio_tiempo_reloj {
+        gap: 0.75rem;
+    }
+
+    #meta_container {
+        grid-template-columns: 1fr;
+        margin: 0 1rem;
+        padding: 1rem;
+    }
+    .meta_titulo,
+    .meta_parrafo {
+        margin-left: 0;
+    }
+    .meta_titulo {
+        font-size: 2.25rem;
+    }
+    .meta_parrafo {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    #donacion,
+    #fiestas_pasadas,
+    #meta_container {
+        scroll-margin-top: 7.5rem;
+    }
+    .donacion {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 2rem 1rem;
+    }
+    .donacion_texto {
+        padding-left: 0;
+    }
+    .donacion_titulo {
+        font-size: 2.5rem;
+        line-height: 1.1;
+    }
+    .donacion_parrafo {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    .donacion_parrafo br {
+        display: none;
+    }
+    .donacion_cantidad {
+        gap: 0.75rem;
+        margin-right: 0;
+    }
+    .donacion_boton {
+        min-width: 0;
+        padding: 1.25rem 0.5rem;
+        font-size: 1.1rem;
+    }
+    .donacion_input,
+    .donacion_boton-donar {
+        min-width: 0;
+        padding: 0.9rem 1rem;
+    }
+
+    .cosas {
+        margin-top: 1.5rem;
+    }
+    .cosas_encabezado {
+        margin: 0 1rem;
+    }
+    .cosas_titulo {
+        font-size: 2.25rem;
+        line-height: 1.1;
+    }
+    .cosas_subtitulo {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    .cosas_subtitulo br {
+        display: none;
+    }
+    .cosas_contenido {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin: 0 1rem 2rem;
+    }
+
+    .fiestas_encabezado {
+        margin: 1.5rem 1rem 0;
+    }
+    .fiestas_titulo {
+        font-size: 2.25rem;
+        line-height: 1.1;
+    }
+    .fiestas_parrafo {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    .fiestas_parrafo br {
+        display: none;
+    }
+    .fiestas_contenido {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin: 0 1rem;
+    }
+    .fiestas_img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 13 / 8;
+        object-fit: cover;
+    }
+    .fiestas_testimonio {
+        margin: 0 1rem 1.5rem;
+        padding: 1rem;
+    }
+    .fiestas_testimonio h2 {
+        font-size: 1.25rem;
+    }
+
+    .enganche {
+        padding: 3rem 1rem;
+        text-align: center;
+    }
+    .enganche_titulo {
+        font-size: 2.25rem;
+        line-height: 1.15;
+    }
+    .enganche_titulo br {
+        display: none;
+    }
+    .enganche_parrafo {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .footer_container {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 1rem;
+        text-align: center;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .header {
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+    }
+    .header_logo {
+        flex-basis: 190px;
+    }
+    .header_logo-img {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+    .header_logo-text {
+        padding-left: 0.5rem;
+        font-size: 1rem;
+    }
+    .header_menu {
+        flex-basis: 300px;
+    }
+    .header_menu a {
+        font-size: 1rem;
+    }
+
+    .inicio_container {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin: 0;
+        padding: 2rem;
+    }
+    .inicio {
+        margin-left: 0;
+    }
+    .inicio_titulo {
+        font-size: clamp(2.5rem, 5vw, 3.2rem);
+        line-height: 1.05;
+    }
+    .inicio_parrafo {
+        margin-right: 0;
+        font-size: 1rem;
+    }
+    .inicio_botones {
+        gap: 0.75rem;
+    }
+    .inicio_donar,
+    .inicio_fiestas {
+        padding: 0.9rem;
+        font-size: 1.1rem;
+    }
+
+    #meta_container {
+        grid-template-columns: 1fr;
+        margin: 0 2rem;
+    }
+    .meta_titulo,
+    .meta_parrafo {
+        margin-left: 1rem;
+    }
+    .meta_titulo {
+        font-size: 2.5rem;
+    }
+    .meta_parrafo {
+        font-size: 1rem;
+    }
+
+    .donacion {
+        padding: 2rem;
+    }
+    .donacion_texto {
+        padding-left: 1rem;
+    }
+    .donacion_titulo {
+        font-size: 2.5rem;
+    }
+    .donacion_parrafo {
+        font-size: 1rem;
+    }
+    .donacion_parrafo br {
+        display: none;
+    }
+    .donacion_cantidad {
+        margin-right: 0;
+    }
+    .donacion_boton {
+        padding: 1.5rem 1rem;
+    }
+
+    .cosas_encabezado,
+    .cosas_contenido {
+        margin-left: 2rem;
+        margin-right: 2rem;
+    }
+    .cosas_titulo,
+    .fiestas_titulo {
+        font-size: 2.5rem;
+        line-height: 1.1;
+    }
+    .fiestas_encabezado,
+    .fiestas_contenido,
+    .fiestas_testimonio {
+        margin-left: 2rem;
+        margin-right: 2rem;
+    }
+    .fiestas_img {
+        width: 100%;
+        height: 14rem;
+        object-fit: cover;
+    }
+    .footer_container {
+        margin-left: 2rem;
+        margin-right: 2rem;
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1728px) {
+    .inicio_container {
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: clamp(2rem, 6vw, 6rem);
+        padding-right: clamp(2rem, 6vw, 6rem);
+    }
+    .inicio {
+        margin-left: clamp(0rem, 3vw, 3rem);
+    }
+    .inicio_titulo {
+        font-size: clamp(3rem, 4.3vw, 4rem);
+    }
+    .inicio_parrafo {
+        margin-right: 0;
+    }
+
+    #meta_container {
+        margin-left: clamp(4rem, 11vw, 9rem);
+        margin-right: clamp(4rem, 11vw, 9rem);
+    }
+
+    .donacion {
+        padding-left: clamp(2rem, 7vw, 6rem);
+        padding-right: clamp(2rem, 7vw, 6rem);
+    }
+    .donacion_texto {
+        padding-left: clamp(0rem, 4vw, 4rem);
+    }
+    .donacion_cantidad {
+        margin-right: 0;
+    }
+
+    .cosas_encabezado,
+    .cosas_contenido,
+    .fiestas_encabezado,
+    .fiestas_contenido,
+    .fiestas_testimonio {
+        margin-left: clamp(2rem, 8vw, 8rem);
+        margin-right: clamp(2rem, 8vw, 8rem);
+    }
+    .fiestas_img {
+        width: 100%;
+        height: 16rem;
+        object-fit: cover;
+    }
+    .footer_container {
+        margin-left: clamp(2rem, 8vw, 8rem);
+        margin-right: clamp(2rem, 8vw, 8rem);
+    }
 }
