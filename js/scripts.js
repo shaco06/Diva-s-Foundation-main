@@ -1,5 +1,5 @@
 /* esto es la funcion del reloj hasta la fiesta */
-const fechaObjetivo = new Date('2026-12-25T18:00:00');
+const fechaObjetivo = new Date('2026-12-12T18:00:00');
 
 function actualizarTiempo() {
   const ahora = new Date();
@@ -28,12 +28,28 @@ setInterval(actualizarTiempo, 1000 * 60);
 const donacionInput = document.querySelector(".donacion_input");
 const donacionOpciones = document.querySelectorAll(".donacion_boton");
 const donacionBoton = document.querySelector(".donacion_boton-donar");
+donacionBoton.disabled = true;
 const donacionEstado = document.querySelector(".donacion_parra");
 const donacionModal = document.querySelector(".donacion_modal");
 const donacionModalCerrar = document.querySelector(".donacion_modal-cerrar");
 const donacionModalMonto = document.querySelector("#donacion_modal_monto");
 const donacionModalSinpe = document.querySelector("#donacion_modal_sinpe");
 const donacionModalWhatsapp = document.querySelector("#donacion_modal_whatsapp");
+const donacionModalMetodos = document.querySelectorAll(".donacion_modal-metodo");
+const donacionModalDetalles = document.querySelectorAll(".donacion_modal-detalle");
+const donacionModalCuenta = document.querySelector("#donacion_modal_cuenta");
+const donacionModalCopiar = document.querySelector(".donacion_modal-copiar");
+const donacionModalCopiaEstado = document.querySelector(".donacion_modal-copia-estado");
+let metodoPagoSeleccionado = "sinpe";
+
+function actualizarEnlaceWhatsapp() {
+    const numeroWhatsapp = donacionModalSinpe.dataset.phone;
+    const monto = donacionModalMonto.textContent;
+    const metodoPago = metodoPagoSeleccionado === "transferencia" ? "transferencia bancaria" : "SINPE";
+    const mensaje = `Hola, realicé una donación de ${monto} por ${metodoPago}. Adjunto el comprobante.`;
+
+    donacionModalWhatsapp.href = `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(mensaje)}`;
+}
 
 function obtenerMontoSeleccionado() {
     const opcionSeleccionada = document.querySelector(".donacion_boton.is-selected");
@@ -51,12 +67,45 @@ donacionBoton.addEventListener("click", () => {
     }
 
     const monto = obtenerMontoSeleccionado();
-    const numeroWhatsapp = donacionModalSinpe.dataset.phone;
-    const mensaje = `Hola, realicé una donación de ${monto} por SINPE. Adjunto el comprobante.`;
-
     donacionModalMonto.textContent = monto;
-    donacionModalWhatsapp.href = `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(mensaje)}`;
+    metodoPagoSeleccionado = "sinpe";
+    donacionModalMetodos.forEach((metodo) => {
+        const seleccionado = metodo.dataset.paymentMethod === metodoPagoSeleccionado;
+        metodo.classList.toggle("is-selected", seleccionado);
+        metodo.setAttribute("aria-pressed", String(seleccionado));
+    });
+    donacionModalDetalles.forEach((detalle) => {
+        detalle.hidden = detalle.dataset.paymentDetails !== metodoPagoSeleccionado;
+    });
+    donacionModalCopiaEstado.textContent = "";
+    actualizarEnlaceWhatsapp();
     donacionModal.showModal();
+});
+
+donacionModalMetodos.forEach((metodo) => {
+    metodo.addEventListener("click", () => {
+        metodoPagoSeleccionado = metodo.dataset.paymentMethod;
+        donacionModalMetodos.forEach((otroMetodo) => {
+            const seleccionado = otroMetodo === metodo;
+            otroMetodo.classList.toggle("is-selected", seleccionado);
+            otroMetodo.setAttribute("aria-pressed", String(seleccionado));
+        });
+        donacionModalDetalles.forEach((detalle) => {
+            detalle.hidden = detalle.dataset.paymentDetails !== metodoPagoSeleccionado;
+        });
+        actualizarEnlaceWhatsapp();
+    });
+});
+
+donacionModalCopiar.addEventListener("click", async () => {
+    donacionModalCuenta.select();
+
+    try {
+        await navigator.clipboard.writeText(donacionModalCuenta.value);
+        donacionModalCopiaEstado.textContent = "Número copiado.";
+    } catch (error) {
+        donacionModalCopiaEstado.textContent = "No se pudo copiar automáticamente. Selecciona el número y cópialo.";
+    }
 });
 
 donacionModalCerrar.addEventListener("click", () => {

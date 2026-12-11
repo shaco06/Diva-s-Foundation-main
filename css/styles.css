@@ -378,7 +378,9 @@ header{
 }
 .donacion_boton-donar:disabled {
     cursor: not-allowed;
-    opacity: 0.6;
+    background-color: #b8b8b8;
+    color: #555;
+    opacity: 1;
 }
 .donacion_parra{
     font-size: 1.2rem;
@@ -400,9 +402,54 @@ header{
     margin-top: 0.5rem;
     color: var(--rojo);
 }
+.donacion_modal-metodos {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1.25rem 0;
+}
+.donacion_modal-metodo,
+.donacion_modal-copiar {
+    border: 1px solid var(--rojo);
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    color: var(--rojo);
+    font: inherit;
+    cursor: pointer;
+}
+.donacion_modal-metodo.is-selected,
+.donacion_modal-copiar {
+    background: var(--rojo);
+    color: #fff;
+}
+.donacion_modal-detalle[hidden] {
+    display: none;
+}
 .donacion_modal-numero {
     font-size: 1.5rem;
     color: var(--rojo);
+}
+.donacion_modal-cuenta-label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+.donacion_modal-cuenta {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+.donacion_modal-cuenta input {
+    width: min(60%, 14rem);
+    border: 1px solid var(--borde);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    font: inherit;
+    text-align: center;
+}
+.donacion_modal-copia-estado {
+    min-height: 1.5em;
+    margin: 0.5rem 0 0;
 }
 .donacion_modal-cerrar {
     display: block;

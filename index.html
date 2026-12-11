@@ -88,8 +88,24 @@
     <dialog class="donacion_modal" aria-labelledby="donacion_modal_titulo" aria-describedby="donacion_modal_instrucciones">
         <button class="donacion_modal-cerrar" type="button" aria-label="Cerrar ventana">&times;</button>
         <h2 id="donacion_modal_titulo">¡Gracias por apoyar!</h2>
-        <p id="donacion_modal_instrucciones">Para completar tu donación de <strong id="donacion_modal_monto"></strong>, realiza un SINPE Móvil al siguiente número:</p>
-        <p class="donacion_modal-numero"><strong id="donacion_modal_sinpe" data-phone="50683024260">+506 8302-4260</strong></p>
+        <p id="donacion_modal_instrucciones">Para completar tu donación de <strong id="donacion_modal_monto"></strong>, elige cómo realizar el pago:</p>
+        <div class="donacion_modal-metodos" role="group" aria-label="Método de pago">
+            <button class="donacion_modal-metodo is-selected" type="button" data-payment-method="sinpe" aria-pressed="true">SINPE Móvil</button>
+            <button class="donacion_modal-metodo" type="button" data-payment-method="transferencia" aria-pressed="false">Transferencia</button>
+        </div>
+        <div class="donacion_modal-detalle" data-payment-details="sinpe">
+            <p>Realiza un SINPE Móvil al siguiente número:</p>
+            <p class="donacion_modal-numero"><strong id="donacion_modal_sinpe" data-phone="50683024260">+506 8302-4260</strong></p>
+        </div>
+        <div class="donacion_modal-detalle" data-payment-details="transferencia" hidden>
+            <p>Realiza una transferencia a esta cuenta:</p>
+            <label class="donacion_modal-cuenta-label" for="donacion_modal_cuenta">Número de cuenta IBAN BAC</label>
+            <div class="donacion_modal-cuenta">
+                <input id="donacion_modal_cuenta" type="text" value="CR89010200007043931728" readonly>
+                <button class="donacion_modal-copiar" type="button">Copiar</button>
+            </div>
+            <p class="donacion_modal-copia-estado" role="status" aria-live="polite"></p>
+        </div>
         <p>Después, envíanos el comprobante por WhatsApp para confirmar tu donación.</p>
         <a class="donacion_modal-whatsapp" id="donacion_modal_whatsapp" href="#" target="_blank" rel="noopener noreferrer">Enviar comprobante por WhatsApp</a>
     </dialog>
