@@ -37,15 +37,17 @@ const donacionModalSinpe = document.querySelector("#donacion_modal_sinpe");
 const donacionModalWhatsapp = document.querySelector("#donacion_modal_whatsapp");
 const donacionModalMetodos = document.querySelectorAll(".donacion_modal-metodo");
 const donacionModalDetalles = document.querySelectorAll(".donacion_modal-detalle");
-const donacionModalCuenta = document.querySelector("#donacion_modal_cuenta");
-const donacionModalCopiar = document.querySelector(".donacion_modal-copiar");
-const donacionModalCopiaEstado = document.querySelector(".donacion_modal-copia-estado");
+const donacionModalCopiar = document.querySelectorAll(".donacion_modal-copiar");
 let metodoPagoSeleccionado = "sinpe";
 
 function actualizarEnlaceWhatsapp() {
     const numeroWhatsapp = donacionModalSinpe.dataset.phone;
     const monto = donacionModalMonto.textContent;
-    const metodoPago = metodoPagoSeleccionado === "transferencia" ? "transferencia bancaria" : "SINPE";
+    const metodoPago = metodoPagoSeleccionado === "transferencia"
+        ? "transferencia bancaria"
+        : metodoPagoSeleccionado === "internacional"
+            ? "transferencia internacional"
+            : "SINPE";
     const mensaje = `Hola, realicé una donación de ${monto} por ${metodoPago}. Adjunto el comprobante.`;
 
     donacionModalWhatsapp.href = `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(mensaje)}`;
@@ -77,7 +79,9 @@ donacionBoton.addEventListener("click", () => {
     donacionModalDetalles.forEach((detalle) => {
         detalle.hidden = detalle.dataset.paymentDetails !== metodoPagoSeleccionado;
     });
-    donacionModalCopiaEstado.textContent = "";
+    document.querySelectorAll(".donacion_modal-copia-estado").forEach((estado) => {
+        estado.textContent = "";
+    });
     actualizarEnlaceWhatsapp();
     donacionModal.showModal();
 });
@@ -97,15 +101,19 @@ donacionModalMetodos.forEach((metodo) => {
     });
 });
 
-donacionModalCopiar.addEventListener("click", async () => {
-    donacionModalCuenta.select();
+donacionModalCopiar.forEach((boton) => {
+    boton.addEventListener("click", async () => {
+        const campo = document.getElementById(boton.dataset.copyTarget);
+        const estado = boton.closest(".donacion_modal-detalle").querySelector(".donacion_modal-copia-estado");
+        campo.select();
 
-    try {
-        await navigator.clipboard.writeText(donacionModalCuenta.value);
-        donacionModalCopiaEstado.textContent = "Número copiado.";
-    } catch (error) {
-        donacionModalCopiaEstado.textContent = "No se pudo copiar automáticamente. Selecciona el número y cópialo.";
-    }
+        try {
+            await navigator.clipboard.writeText(campo.value);
+            estado.textContent = "Dato copiado.";
+        } catch (error) {
+            estado.textContent = "No se pudo copiar automáticamente. Selecciona el dato y cópialo.";
+        }
+    });
 });
 
 donacionModalCerrar.addEventListener("click", () => {

@@ -404,6 +404,7 @@ header{
 }
 .donacion_modal-metodos {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
     margin: 1.25rem 0;
@@ -440,7 +441,8 @@ header{
     gap: 0.5rem;
 }
 .donacion_modal-cuenta input {
-    width: min(60%, 14rem);
+    flex: 1;
+    min-width: 0;
     border: 1px solid var(--borde);
     border-radius: 0.5rem;
     padding: 0.5rem;

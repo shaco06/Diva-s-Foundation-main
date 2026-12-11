@@ -92,6 +92,7 @@
         <div class="donacion_modal-metodos" role="group" aria-label="Método de pago">
             <button class="donacion_modal-metodo is-selected" type="button" data-payment-method="sinpe" aria-pressed="true">SINPE Móvil</button>
             <button class="donacion_modal-metodo" type="button" data-payment-method="transferencia" aria-pressed="false">Transferencia</button>
+            <button class="donacion_modal-metodo" type="button" data-payment-method="internacional" aria-pressed="false">Donación internacional</button>
         </div>
         <div class="donacion_modal-detalle" data-payment-details="sinpe">
             <p>Realiza un SINPE Móvil al siguiente número:</p>
@@ -102,7 +103,39 @@
             <label class="donacion_modal-cuenta-label" for="donacion_modal_cuenta">Número de cuenta IBAN BAC <br>DAMIETA VIRGINIA FLASHY FIFE</label>
             <div class="donacion_modal-cuenta">
                 <input id="donacion_modal_cuenta" type="text" value="CR89010200007043931728" readonly>
-                <button class="donacion_modal-copiar" type="button">Copiar</button>
+                <button class="donacion_modal-copiar" type="button" data-copy-target="donacion_modal_cuenta">Copiar</button>
+            </div>
+            <p class="donacion_modal-copia-estado" role="status" aria-live="polite"></p>
+        </div>
+        <div class="donacion_modal-detalle" data-payment-details="internacional" hidden>
+            <p>Datos para realizar una transferencia internacional:</p>
+            <div class="donacion_modal-dato">
+                <label class="donacion_modal-cuenta-label" for="donacion_internacional_swift">Código SWIFT/BIC</label>
+                <div class="donacion_modal-cuenta">
+                    <input id="donacion_internacional_swift" type="text" value="BSNJCRSJ" readonly>
+                    <button class="donacion_modal-copiar" type="button" data-copy-target="donacion_internacional_swift">Copiar</button>
+                </div>
+            </div>
+            <div class="donacion_modal-dato">
+                <label class="donacion_modal-cuenta-label" for="donacion_internacional_direccion">Dirección</label>
+                <div class="donacion_modal-cuenta">
+                    <input id="donacion_internacional_direccion" type="text" value="CALLE 0 AVENIDA 3 Y 5, SAN JOSE COSTA RICA, CA" readonly>
+                    <button class="donacion_modal-copiar" type="button" data-copy-target="donacion_internacional_direccion">Copiar</button>
+                </div>
+            </div>
+            <div class="donacion_modal-dato">
+                <label class="donacion_modal-cuenta-label" for="donacion_internacional_nombre">Nombre completo</label>
+                <div class="donacion_modal-cuenta">
+                    <input id="donacion_internacional_nombre" type="text" value="DAMIETA VIRGINIA FLASHY FIFE" readonly>
+                    <button class="donacion_modal-copiar" type="button" data-copy-target="donacion_internacional_nombre">Copiar</button>
+                </div>
+            </div>
+            <div class="donacion_modal-dato">
+                <label class="donacion_modal-cuenta-label" for="donacion_internacional_iban">Cuenta IBAN</label>
+                <div class="donacion_modal-cuenta">
+                    <input id="donacion_internacional_iban" type="text" value="CR89010200007043931728" readonly>
+                    <button class="donacion_modal-copiar" type="button" data-copy-target="donacion_internacional_iban">Copiar</button>
+                </div>
             </div>
             <p class="donacion_modal-copia-estado" role="status" aria-live="polite"></p>
         </div>
