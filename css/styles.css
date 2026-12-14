@@ -62,6 +62,9 @@ header{
     font-family: var(--ballo);
     font-weight: 600;
 }
+.header_logo-text-break {
+    display: none;
+}
 .header_menu{
     display: flex;
     align-items: center;
@@ -104,6 +107,10 @@ header{
 .header_boton:hover{
         transform: scale(1.1);
         transition: all .1s ease-in-out;
+}
+.header_menu-toggle,
+.header_menu-cerrar {
+    display: none;
 }
 
 /*main**************************************************************/
@@ -635,12 +642,49 @@ header{
 /*codigo responsive**************************************************************/
 @media (max-width: 768px) {
     .header {
+        position: relative;
         gap: 0.5rem;
         padding: 0.5rem 0.75rem;
+        flex-wrap: nowrap;
+    }
+    .header_menu-toggle {
+        display: flex;
+        position: relative;
+        z-index: 1004;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0.55rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: transparent;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+    .header_menu-toggle span {
+        width: 100%;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--base);
+        transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .header_menu-toggle.is-open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .header_menu-toggle.is-open span:nth-child(2) {
+        opacity: 0;
+    }
+    .header_menu-toggle.is-open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
     }
     .header_logo {
-        flex: 1 1 auto;
-        min-width: 0;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        flex: 0 0 auto;
+        justify-content: center;
+        max-width: calc(100% - 10rem);
+        white-space: nowrap;
     }
     .header_logo-img {
         width: 3rem;
@@ -649,19 +693,66 @@ header{
     .header_logo-text {
         padding-left: 0.5rem;
         font-size: 1rem;
+        margin: 0;
+        text-align: center;
+        line-height: 1.05;
+    }
+    .header_logo-text-break {
+        display: block;
+        text-align: center;
+        line-height: 1.05;
     }
     .header_boton {
+        margin-left: auto;
         height: 2.25rem;
         padding: 0.08rem 1rem;
+        white-space: nowrap;
+        position: relative;
+        z-index: 1001;
     }
     .header_menu {
-        flex: 1 0 100%;
-        order: 3;
-        justify-content: space-between;
-        gap: 0.5rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1003;
+        width: min(18rem, 78vw);
+        height: 100vh;
+        padding: 5.5rem 1.25rem 1.25rem;
+        background: var(--blue);
+        box-shadow: 8px 0 24px rgba(46, 37, 37, 0.18);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 0.25rem;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+    }
+    .header_menu.is-open {
+        transform: translateX(0);
     }
     .header_menu a {
-        font-size: 0.95rem;
+        width: 100%;
+        padding: 0.9rem 0.75rem;
+        border-bottom: 1px solid rgba(245, 245, 245, 0.35);
+        font-size: 1.05rem;
+    }
+    .header_menu-cerrar {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1002;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: rgba(46, 37, 37, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .header_menu-cerrar.is-open {
+        opacity: 1;
+        visibility: visible;
     }
 
     .inicio_container {
@@ -844,11 +935,47 @@ header{
 
 @media (min-width: 769px) and (max-width: 1024px) {
     .header {
+        position: relative;
         gap: 0.5rem;
         padding: 0.5rem 1rem;
+        flex-wrap: nowrap;
+    }
+    .header_menu-toggle {
+        display: flex;
+        position: relative;
+        z-index: 1004;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0.65rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: transparent;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+    .header_menu-toggle span {
+        width: 100%;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--base);
+        transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .header_menu-toggle.is-open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .header_menu-toggle.is-open span:nth-child(2) {
+        opacity: 0;
+    }
+    .header_menu-toggle.is-open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
     }
     .header_logo {
-        flex-basis: 190px;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        flex: 0 0 auto;
+        justify-content: center;
     }
     .header_logo-img {
         width: 3.5rem;
@@ -857,12 +984,61 @@ header{
     .header_logo-text {
         padding-left: 0.5rem;
         font-size: 1rem;
+        margin: 0;
+        text-align: center;
+        line-height: 1.05;
+    }
+    .header_logo-text-break {
+        display: block;
+    }
+    .header_boton {
+        margin-left: auto;
+        position: relative;
+        z-index: 1001;
     }
     .header_menu {
-        flex-basis: 300px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1003;
+        width: min(20rem, 40vw);
+        height: 100vh;
+        padding: 6rem 1.5rem 1.5rem;
+        background: var(--blue);
+        box-shadow: 8px 0 24px rgba(46, 37, 37, 0.18);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 0.25rem;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+    }
+    .header_menu.is-open {
+        transform: translateX(0);
     }
     .header_menu a {
-        font-size: 1rem;
+        width: 100%;
+        padding: 1rem 0.75rem;
+        border-bottom: 1px solid rgba(245, 245, 245, 0.35);
+        font-size: 1.05rem;
+    }
+    .header_menu-cerrar {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1002;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: rgba(46, 37, 37, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .header_menu-cerrar.is-open {
+        opacity: 1;
+        visibility: visible;
     }
 
     .inicio_container {

@@ -149,3 +149,38 @@ donacionInput.addEventListener("input", () => {
         ? "Monto personalizado seleccionado."
         : "Selecciona una cantidad o escribe un monto mayor que cero.";
 });
+
+const headerMenuToggle = document.querySelector(".header_menu-toggle");
+const headerMenu = document.querySelector(".header_menu");
+const headerMenuCerrar = document.querySelector(".header_menu-cerrar");
+
+function cambiarMenuResponsive(abierto) {
+    headerMenuToggle.classList.toggle("is-open", abierto);
+    headerMenu.classList.toggle("is-open", abierto);
+    headerMenuCerrar.classList.toggle("is-open", abierto);
+    headerMenuToggle.setAttribute("aria-expanded", String(abierto));
+    headerMenuToggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+}
+
+headerMenuToggle.addEventListener("click", () => {
+    const abierto = headerMenuToggle.getAttribute("aria-expanded") !== "true";
+    cambiarMenuResponsive(abierto);
+});
+
+headerMenuCerrar.addEventListener("click", () => cambiarMenuResponsive(false));
+
+headerMenu.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", () => cambiarMenuResponsive(false));
+});
+
+document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") {
+        cambiarMenuResponsive(false);
+    }
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 1024) {
+        cambiarMenuResponsive(false);
+    }
+});

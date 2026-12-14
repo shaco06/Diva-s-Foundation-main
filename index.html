@@ -15,15 +15,21 @@
 </head >
 <body>
     <header class="header">
-            <a class="header_logo"href="index.html">
+            <button class="header_menu-toggle" type="button" aria-label="Abrir menú" aria-controls="header_menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a class="header_logo" href="index.html">
                 <img class="header_logo-img" src="img/ALDIVA_FOUNDATION_DVF_transparent.png" alt="Logo de la fundación">
-                <h3 class=" header_logo-text">ALDIVA FOUNDATION (DVF)</h3>
+                <h3 class="header_logo-text">ALDIVA FOUNDATION<br class="header_logo-text-break"> (DVF)</h3>
             </a>
-        <div class="header_menu">
+        <nav class="header_menu" id="header_menu" aria-label="Navegación principal">
             <a class="menu_donar" href="#donacion">Donar</a>
             <a class="menu_cause" href="#meta_container">La causa</a>
             <a class="menu_fiestas" href="#fiestas_pasadas">Fiestas pasadas</a>
-        </div>
+        </nav>
+        <button class="header_menu-cerrar" type="button" aria-label="Cerrar menú"></button>
         <a class="header_boton" href="#donacion">Donar</a>
     </header>
     <section id="inicio" class="inicio_container">
