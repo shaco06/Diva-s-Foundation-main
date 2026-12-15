@@ -1,5 +1,5 @@
 /* esto es la funcion del reloj hasta la fiesta */
-const fechaObjetivo = new Date('2026-12-12T18:00:00');
+const fechaObjetivo = new Date('2027-12-11T10:00:00');
 
 function actualizarTiempo() {
   const ahora = new Date();

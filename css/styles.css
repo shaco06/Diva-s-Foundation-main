@@ -644,7 +644,9 @@ header{
     .header {
         position: relative;
         gap: 0.5rem;
-        padding: 0.5rem 0.75rem;
+        min-height: 6.75rem;
+        box-sizing: border-box;
+        padding: 0.4rem 0.75rem;
         flex-wrap: nowrap;
     }
     .header_menu-toggle {
@@ -682,17 +684,19 @@ header{
         left: 50%;
         transform: translateX(-50%);
         flex: 0 0 auto;
+        flex-direction: column;
         justify-content: center;
         max-width: calc(100% - 10rem);
-        white-space: nowrap;
+        gap: 0.1rem;
+        text-align: center;
     }
     .header_logo-img {
         width: 3rem;
         height: 3rem;
     }
     .header_logo-text {
-        padding-left: 0.5rem;
-        font-size: 1rem;
+        padding-left: 0;
+        font-size: 0.78rem;
         margin: 0;
         text-align: center;
         line-height: 1.05;
@@ -937,7 +941,9 @@ header{
     .header {
         position: relative;
         gap: 0.5rem;
-        padding: 0.5rem 1rem;
+        min-height: 7.25rem;
+        box-sizing: border-box;
+        padding: 0.4rem 1rem;
         flex-wrap: nowrap;
     }
     .header_menu-toggle {
@@ -975,14 +981,17 @@ header{
         left: 50%;
         transform: translateX(-50%);
         flex: 0 0 auto;
+        flex-direction: column;
         justify-content: center;
+        gap: 0.1rem;
+        text-align: center;
     }
     .header_logo-img {
         width: 3.5rem;
         height: 3.5rem;
     }
     .header_logo-text {
-        padding-left: 0.5rem;
+        padding-left: 0;
         font-size: 1rem;
         margin: 0;
         text-align: center;
